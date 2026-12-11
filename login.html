@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — TownHall | WebHosting.coop</title>
+  <meta name="description" content="Log in to your TownHall account to vote on petitions, join discussions, and manage your membership." />
+  <meta property="og:title" content="Log In — TownHall | WebHosting.coop" />
+  <meta property="og:description" content="Log in to your TownHall account to vote on petitions, join discussions, and manage your membership." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="images/hero-nextjs.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Log In — TownHall | WebHosting.coop" />
+  <meta name="twitter:description" content="Log in to your TownHall account to vote on petitions, join discussions, and manage your membership." />
+  <meta name="twitter:image" content="images/hero-nextjs.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="bg-white font-sans antialiased">
+<!-- NOTE: standalone page per the mockup — it has its own minimal header and
+     footer below, so NO shared header/footer markers are used here. -->
+<div class="relative min-h-screen overflow-x-hidden">
+
+  <!-- ============ Login header (own header, as drawn) ============ -->
+  <header class="border-b-2 border-dashed border-[#7fa8cf]">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-x-4 px-4 py-5">
+      <a href="index.html" aria-label="WebHosting.coop home">
+        <img src="images/uploaded/logo.svg" alt="WebHosting.coop — Internet Cooperative Association" class="h-16 w-auto" />
+      </a>
+      <button type="button" id="mobile-nav-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav-menu" class="flex h-11 w-11 items-center justify-center rounded-md border border-[#155282] text-[#155282] hover:bg-[#dbe9f3] lg:hidden">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="h-6 w-6" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></svg>
+      </button>
+      <nav class="hidden flex-wrap items-center gap-8 text-xl lg:flex" aria-label="Login">
+        <!-- Placeholder link: no "What is TownHall?" destination exists yet -->
+        <a href="#" class="dashed-link py-2">What is TownHall?</a>
+        <span class="text-[#7fa8cf]" aria-hidden="true">|</span>
+        <a href="how-townhall-works.html" class="dashed-link py-2">How TownHall Works</a>
+        <!-- Placeholder link: no sign-up page exists yet -->
+        <a href="#" class="rounded-lg bg-[#4a86c8] px-8 py-3 font-semibold text-white transition hover:bg-brand-darker">Join Now</a>
+      </nav>
+    </div>
+    <!-- Mobile menu (Round 15): same links as the login nav, below lg only.
+         Toggled by js/site.js via #mobile-nav-btn / #mobile-nav-menu. -->
+    <div id="mobile-nav-menu" class="hidden border-b-4 border-[#80b0dc] bg-white lg:hidden">
+      <nav aria-label="Mobile" class="mx-auto max-w-7xl px-4 py-2">
+        <a href="#" class="block border-b border-[#dbe9f3] px-2 py-3 text-lg font-semibold text-brand-dark hover:bg-[#dbe9f3]">What is TownHall?</a>
+        <a href="how-townhall-works.html" class="block border-b border-[#dbe9f3] px-2 py-3 text-lg font-semibold text-brand-dark hover:bg-[#dbe9f3]">How TownHall Works</a>
+        <a href="#" class="block px-2 py-3 text-lg font-semibold text-brand-dark hover:bg-[#dbe9f3]">Join Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ============ Title ============ -->
+  <div class="mx-auto max-w-7xl px-4 pt-12 text-center md:pt-16">
+    <h1 class="text-4xl font-light leading-snug text-[#4a86c8] md:text-[44px]">Empowering Cooperative Democracy Through<br class="hidden md:block" /> Shared Ideas, Decisions, and Innovation</h1>
+  </div>
+
+  <!-- ============ Login form + illustration ============ -->
+  <main class="mx-auto max-w-7xl px-4 py-10 sm:py-14 md:py-20">
+    <div class="grid items-start gap-12 md:grid-cols-2 md:gap-0">
+      <div class="md:pr-16">
+        <h2 class="text-3xl font-bold text-[#4a86c8]">Login to TownHall</h2>
+
+        <!-- Placeholder buttons: no OAuth is wired in — they go nowhere for now -->
+        <div class="mt-8 space-y-4">
+          <button type="button" class="flex w-full items-center justify-center gap-3 rounded-xl border border-[#7fa8cf] bg-white py-4 text-xl text-[#4a86c8] transition hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark">
+            <svg viewBox="0 0 24 24" class="h-7 w-7" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24Z"/><path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.09Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42A11.98 11.98 0 0 0 12 0 11.99 11.99 0 0 0 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75Z"/></svg>
+            Login with Google
+          </button>
+          <button type="button" class="flex w-full items-center justify-center gap-3 rounded-xl border border-[#7fa8cf] bg-white py-4 text-xl text-[#4a86c8] transition hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="h-7 w-7 text-black" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.702"/></svg>
+            Login with Apple
+          </button>
+        </div>
+
+        <div class="mt-8 flex items-center gap-4" aria-hidden="true">
+          <span class="flex-1 border-t-2 border-dashed border-[#7fa8cf]"></span>
+          <span class="text-2xl font-bold italic text-[#4a86c8]">or</span>
+          <span class="flex-1 border-t-2 border-dashed border-[#7fa8cf]"></span>
+        </div>
+
+        <!-- Placeholder form: submit is intercepted in js/login.js and
+             credentials are never sent anywhere. -->
+        <form id="login-form" action="#" method="post" class="mt-8 space-y-5">
+          <div class="relative">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-[#5b6b7f]" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-3.34 0-10 1.67-10 5v3h20v-3c0-3.33-6.66-5-10-5Z"/></svg>
+            <label for="login-identity" class="sr-only">E-mail or Username</label>
+            <input id="login-identity" name="identity" type="text" autocomplete="username" placeholder="E-mail or Username..." class="w-full rounded-xl border border-[#7fa8cf] py-4 pl-14 pr-5 text-xl italic text-[#4a86c8] placeholder:text-[#7aa5d2] focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark" />
+          </div>
+          <div class="relative">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="pointer-events-none absolute left-5 top-1/2 h-6 w-6 -translate-y-1/2 text-[#5b6b7f]" aria-hidden="true"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5Zm-3 8V6a3 3 0 1 1 6 0v3H9Zm3 5.73A1.5 1.5 0 1 1 13.5 13 1.5 1.5 0 0 1 12 14.73Z"/></svg>
+            <label for="login-password" class="sr-only">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="************" class="w-full rounded-xl border border-[#7fa8cf] py-4 pl-14 pr-5 text-xl italic text-[#4a86c8] placeholder:text-[#7aa5d2] focus:border-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark" />
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="flex cursor-pointer items-center gap-3 text-lg text-[#4a86c8]">
+              <input type="checkbox" checked class="h-5 w-5 accent-[#4a86c8]" />
+              Remember me
+            </label>
+            <!-- Placeholder link: no password-reset page exists yet -->
+            <a href="#" class="dashed-link text-lg italic">Forgot Password?</a>
+          </div>
+          <button type="submit" class="w-full rounded-xl bg-[#4a86c8] py-4 text-2xl font-bold text-white transition hover:bg-brand-darker focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-dark">Sign in</button>
+        </form>
+
+        <p class="mt-8 text-center text-xl text-[#4a86c8]">New to WebHosting.coop?
+          <!-- Placeholder link: no sign-up page exists yet -->
+          <a href="#" class="dashed-link font-bold">Join Now</a>
+        </p>
+      </div>
+
+      <div class="md:border-l md:border-dashed md:border-[#7fa8cf] md:pl-16">
+        <img src="images/login-hero.png" alt="Server racks behind a globe balanced on scales with a ballot box" class="mx-auto w-full max-w-2xl" />
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ Login footer (own footer, as drawn) ============ -->
+  <footer class="relative overflow-hidden border-t-2 border-dashed border-[#7fa8cf]">
+    <div class="relative z-10 mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-6">
+      <p class="text-lg text-[#4a86c8]">Copyright © 2026 WebHosting.coop</p>
+      <nav class="flex flex-wrap gap-10 text-lg" aria-label="Legal">
+        <a href="privacy.html" class="dashed-link py-2">Privacy Policy</a>
+        <!-- Placeholder links: no Terms / Cookie pages exist yet -->
+        <a href="#" class="dashed-link py-2">Terms of Service</a>
+        <a href="#" class="dashed-link py-2">Cookie Policy</a>
+      </nav>
+    </div>
+    <img src="images/login-globe-corner.png" alt="" aria-hidden="true" class="pointer-events-none absolute -bottom-20 -right-16 z-0 w-80" />
+  </footer>
+</div>
+
+<script src="js/site.js"></script>
+<script src="js/login.js"></script>
+  <div id="modal-root"></div>
+  <script src="js/modals.js"></script>
+</body>
+</html>
