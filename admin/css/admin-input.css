@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@source "../";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --color-brand: #2e7cc0;
+  --color-brand-dark: #155282;
+  --color-brand-darker: #0e3a5c;
+  --color-brand-light: #6798c5;
+  --color-navy: #0d1b2e;
+  --color-accent: #f59e0b;
+}
+
+/* ---------- Admin chrome ---------- */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Slim, unobtrusive scrollbars (sidebar nav + table wrappers) */
+#admin-sidebar nav,
+.overflow-x-auto {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.55) transparent;
+}
+
+#admin-sidebar nav::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+#admin-sidebar nav::-webkit-scrollbar-thumb,
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(148 163 184 / 0.55);
+}
+
+#admin-sidebar nav::-webkit-scrollbar-track,
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Sidebar links: visible keyboard focus on the navy background */
+.admin-nav-link:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.admin-nav-link svg {
+  flex-shrink: 0;
+}
+
+/* ---------- Tables ---------- */
+
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Rows hidden by search / status filter */
+tr[hidden] {
+  display: none;
+}
+
+/* ---------- Toggle switches ----------
+   Markup convention (all admin pages):
+   <button type="button" role="switch" aria-checked="false" data-toggle
+           aria-label="..." class="relative h-6 w-11 shrink-0 rounded-full bg-slate-300 transition-colors">
+     <span class="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform"></span>
+   </button>
+   admin.js flips aria-checked; the rules below drive the visual state. */
+
+button[data-toggle] {
+  background-color: #cbd5e1;
+}
+
+button[data-toggle][aria-checked="true"] {
+  background-color: var(--color-brand);
+}
+
+button[data-toggle] > span {
+  transform: translateX(0);
+}
+
+button[data-toggle][aria-checked="true"] > span {
+  transform: translateX(1.25rem);
+}
+
+button[data-toggle]:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ---------- Toasts (created by admin.js) ---------- */
+
+@keyframes admin-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes admin-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.admin-toast {
+  animation: admin-toast-in 0.25s ease both;
+}
+
+.admin-toast.is-leaving {
+  animation: admin-toast-out 0.25s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-toast,
+  .admin-toast.is-leaving {
+    animation: none;
+  }
+
+  #admin-sidebar {
+    transition: none;
+  }
+}
