@@ -1,0 +1,83 @@
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0 bg-black/60"></div>
+  <div class="modal-panel relative w-full max-w-4xl rounded-xl bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto md:p-8">
+    <div class="sticky top-0 z-10 h-0 shrink-0">
+      <button type="button" data-modal-close class="absolute right-0 top-0 -mr-6 -mt-6 flex h-14 w-14 cursor-pointer items-center justify-center bg-[#a11d21] text-3xl font-bold text-white md:-mr-8 md:-mt-8" aria-label="Close">&times;</button>
+    </div>
+    <h2 class="text-center text-3xl font-bold text-brand">Login History</h2>
+    <!-- Subtitle with blue "?" tooltip (placeholder help text for now) and search -->
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-gray-400 pb-3">
+      <div class="flex items-center gap-2">
+        <h3 class="text-xl font-bold text-[#666666]">Login History</h3>
+        <span class="tip-wrap relative inline-flex">
+          <button type="button" class="tip-btn flex h-6 w-6 items-center justify-center rounded-full" aria-label="More information"><img src="images/uploaded/question.svg" alt="" class="h-6 w-6" /></button>
+          <span class="tip-bubble tip-in absolute left-0 top-full z-20 mt-2 hidden w-72 rounded-lg bg-navy p-3 text-sm font-normal text-white shadow-lg">More information about login history is coming soon.</span>
+        </span>
+      </div>
+      <div class="relative">
+        <input id="lh-search" type="search" placeholder="Search History" aria-label="Search History" class="w-64 rounded-lg border border-gray-400 py-2 pl-4 pr-10 text-lg italic text-gray-600" />
+        <img src="images/uploaded/Account Settings/search.svg" alt="" class="pointer-events-none absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2" aria-hidden="true" />
+      </div>
+    </div>
+    <p class="mt-4 text-lg leading-relaxed">Login history allows members to review previous account logins, including the date, time, device, browser, and location of each login when available. Members can monitor account activity and identify unfamiliar logins to help protect their account security.</p>
+    <!-- History list: search filters rows in-page only (js/security.js) -->
+    <div id="lh-list" class="mt-6">
+      <div class="lh-row flex flex-wrap items-center gap-4 px-4 py-5 md:flex-nowrap md:gap-6">
+        <img src="images/uploaded/Account Settings/modals/brian.png" alt="Brian Modansky" class="h-20 w-20 shrink-0 rounded-full object-cover" />
+        <div class="w-64 shrink-0">
+          <a href="#" class="block text-xl font-bold text-brand">Brian Modansky</a>
+          <p class="text-gray-600">brian@webhosting.coop</p>
+          <p class="text-gray-600">Active Member</p>
+        </div>
+        <div class="flex-1 text-gray-600">
+          <p>Chrome 73.0.3683</p>
+          <p>Intel Mac OS X 10.14.6</p>
+        </div>
+        <div class="text-right text-gray-600">
+          <p>67.249.82.121</p>
+          <p>Last Access: Today at 2:22pm</p>
+        </div>
+      </div>
+      <div class="lh-row flex flex-wrap items-center gap-4 bg-gray-50 px-4 py-5 md:flex-nowrap md:gap-6">
+        <img src="images/uploaded/Account Settings/modals/brian.png" alt="Brian Modansky" class="h-20 w-20 shrink-0 rounded-full object-cover" />
+        <div class="w-64 shrink-0">
+          <a href="#" class="block text-xl font-bold text-brand">Brian Modansky</a>
+          <p class="text-gray-600">brian@webhosting.coop</p>
+          <p class="text-gray-600">Active Member</p>
+        </div>
+        <div class="flex-1 text-gray-600">
+          <p>Chrome 73.0.3683</p>
+          <p>Intel Mac OS X 10.14.6</p>
+        </div>
+        <div class="text-right text-gray-600">
+          <p>67.249.82.121</p>
+          <p>Last Access: Today at 2:22pm</p>
+        </div>
+      </div>
+      <div class="lh-row flex flex-wrap items-center gap-4 px-4 py-5 md:flex-nowrap md:gap-6">
+        <img src="images/uploaded/Account Settings/modals/brian.png" alt="Brian Modansky" class="h-20 w-20 shrink-0 rounded-full object-cover" />
+        <div class="w-64 shrink-0">
+          <a href="#" class="block text-xl font-bold text-brand">Brian Modansky</a>
+          <p class="text-gray-600">brian@webhosting.coop</p>
+          <p class="text-gray-600">Active Member</p>
+        </div>
+        <div class="flex-1 text-gray-600">
+          <p>Chrome 73.0.3683</p>
+          <p>Intel Mac OS X 10.14.6</p>
+        </div>
+        <div class="text-right text-gray-600">
+          <p>67.249.82.121</p>
+          <p>Last Access: Today at 2:22pm</p>
+        </div>
+      </div>
+    </div>
+    <!-- Pagination: placeholder re-render in-page only (js/security.js) -->
+    <nav class="pagination mt-4 flex justify-end gap-2" aria-label="Login history pages">
+      <button type="button" class="transition page-btn cursor-pointer h-11 w-11 rounded-md border border-[#155282] bg-[#155282] hover:bg-brand-darker text-lg font-semibold text-white" data-page="1" aria-current="page">1</button>
+      <button type="button" class="page-btn cursor-pointer h-11 w-11 rounded-md border border-gray-400 bg-white text-lg text-black" data-page="2">2</button>
+      <button type="button" class="page-btn cursor-pointer h-11 w-11 rounded-md border border-gray-400 bg-white text-lg text-black" data-page="3">3</button>
+      <button type="button" class="page-btn cursor-pointer h-11 w-11 rounded-md border border-gray-400 bg-white text-lg text-black" data-page="4">4</button>
+      <button type="button" class="page-btn cursor-pointer h-11 w-11 rounded-md border border-gray-400 bg-white text-lg text-brand" data-page-next aria-label="Next page">&rsaquo;</button>
+    </nav>
+  </div>
+</div>

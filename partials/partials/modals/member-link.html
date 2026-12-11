@@ -1,0 +1,100 @@
+<!-- Generic member-profile modal.
+     Opened by profile links with data-modal-open="member-link"
+     (e.g. "1. Upload Profile Photo" under the ring, "Update Cover Image",
+     "+ Add Skill", "Download Resume"). The clicked link carries
+     data-link-title / data-link-body and, where the action has related
+     fields, data-link-form="add-skill|upload-photo|add-about|add-tags|
+     update-cover|download-resume"; js/member-profile.js fills the title
+     and body and shows the matching form panel below after site.js opens
+     the modal. The default text here is only a fallback.
+     Front-end only: nothing is uploaded, saved, or sent anywhere. -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Profile">
+  <div class="modal-backdrop absolute inset-0 bg-black/60"></div>
+  <div class="modal-panel relative w-full max-w-2xl rounded-xl bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto md:p-8">
+    <div class="sticky top-0 z-10 h-0 shrink-0">
+      <button type="button" data-modal-close class="absolute right-0 top-0 -mr-6 -mt-6 flex h-14 w-14 cursor-pointer items-center justify-center bg-[#a11d21] text-3xl font-bold text-white md:-mr-8 md:-mt-8" aria-label="Close">&times;</button>
+    </div>
+    <h2 id="member-link-title" class="text-center text-3xl font-bold text-brand">Profile</h2>
+    <p id="member-link-body" class="mt-4 text-lg leading-relaxed">This action is not available yet — placeholder content.</p>
+
+    <!-- Related fields, shown only for the form named by the trigger's data-link-form. -->
+    <div id="member-link-extra" class="mt-5 hidden space-y-5">
+      <div data-link-form-panel="add-skill" class="hidden space-y-4">
+        <div>
+          <label for="member-link-skill-name" class="block text-lg font-semibold">Skill</label>
+          <input type="text" id="member-link-skill-name" class="mt-1 w-full rounded-lg border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" placeholder="e.g. Figma" />
+        </div>
+        <div>
+          <label for="member-link-skill-level" class="block text-lg font-semibold">Skill level</label>
+          <select id="member-link-skill-level" class="mt-1 w-full cursor-pointer rounded-lg border border-gray-400 bg-white px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40">
+            <option>Beginner</option>
+            <option selected>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </div>
+        <div>
+          <label for="member-link-skill-years" class="block text-lg font-semibold">Years of experience</label>
+          <input type="number" id="member-link-skill-years" min="0" max="60" class="mt-1 w-full rounded-lg border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" placeholder="e.g. 5" />
+        </div>
+        <div>
+          <!-- Tag-style text field, same look and behaviour as the Subject
+               Matter Expert Tags field on account-settings.html (js/member-profile.js):
+               type a tag and press Enter (or a comma) to add it as a removable pill. -->
+          <label for="member-link-skill-tags-input" class="block text-lg font-semibold">Skill tags</label>
+          <div id="member-link-skill-tags" class="mt-1 flex min-h-[180px] flex-wrap content-start gap-4 rounded-lg border border-gray-400 p-5">
+            <input id="member-link-skill-tags-input" type="text" placeholder="Type a tag and press Enter" aria-label="Add a skill tag" class="min-w-56 flex-1 bg-transparent px-2 py-2.5 text-lg text-gray-600 outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div data-link-form-panel="upload-photo" class="hidden space-y-4">
+        <div>
+          <label for="member-link-photo-file" class="block text-lg font-semibold">Profile photo</label>
+          <input type="file" id="member-link-photo-file" accept="image/*" class="mt-1 w-full cursor-pointer rounded-lg border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <p class="mt-1 text-sm text-gray-500">Choose an image file to preview it. Front-end only — nothing is uploaded.</p>
+        </div>
+        <img id="member-link-photo-preview" src="" alt="Profile photo preview" class="hidden h-40 w-40 rounded-full object-cover ring-4 ring-gray-200" />
+      </div>
+
+      <div data-link-form-panel="add-about" class="hidden space-y-4">
+        <div>
+          <label for="member-link-about-text" class="block text-lg font-semibold">About information</label>
+          <textarea id="member-link-about-text" rows="5" class="mt-1 w-full rounded-lg border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" placeholder="Write a short description of your background and experience."></textarea>
+        </div>
+      </div>
+
+      <div data-link-form-panel="add-tags" class="hidden space-y-4">
+        <div>
+          <label for="member-link-tags-input" class="block text-lg font-semibold">Subject experience tags</label>
+          <input type="text" id="member-link-tags-input" class="mt-1 w-full rounded-lg border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" placeholder="e.g. UX Design, Figma, HTML &amp; CSS" />
+          <p class="mt-1 text-sm text-gray-500">Separate tags with commas.</p>
+        </div>
+      </div>
+
+      <div data-link-form-panel="update-cover" class="hidden space-y-4">
+        <div>
+          <label for="member-link-cover-file" class="block text-lg font-semibold">Cover image</label>
+          <input type="file" id="member-link-cover-file" accept="image/*" class="mt-1 w-full cursor-pointer rounded-lg border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <p class="mt-1 text-sm text-gray-500">Choose an image file to preview it. Front-end only — nothing is uploaded.</p>
+        </div>
+        <img id="member-link-cover-preview" src="" alt="Cover image preview" class="hidden h-40 w-full rounded-lg object-cover" />
+      </div>
+
+      <div data-link-form-panel="download-resume" class="hidden space-y-4">
+        <div>
+          <label for="member-link-resume-format" class="block text-lg font-semibold">Resume format</label>
+          <select id="member-link-resume-format" class="mt-1 w-full cursor-pointer rounded-lg border border-gray-400 bg-white px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40">
+            <option>PDF (.pdf)</option>
+            <option>Word (.docx)</option>
+          </select>
+          <p class="mt-1 text-sm text-gray-500">Download is not connected yet — placeholder.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 flex justify-end gap-3">
+      <button type="button" data-modal-close class="cursor-pointer rounded-lg border border-gray-300 bg-white px-5 py-2.5 text-lg font-semibold text-gray-700 transition hover:bg-gray-50">Cancel</button>
+      <button type="button" id="member-link-save" data-form="" class="hidden cursor-pointer rounded-lg bg-brand-dark px-5 py-2.5 text-lg font-semibold text-white transition hover:bg-[#155282]">Save</button>
+    </div>
+  </div>
+</div>
