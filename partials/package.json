@@ -1,0 +1,12 @@
+{
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "name": "townhall-site",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i css/input.css -o css/tailwind.css"
+  },
+  "version": "0.1.0"
+}

@@ -1,0 +1,54 @@
+<!-- Fullscreen expand modal: Project Status (reports page).
+     One modal per expandable section — this one shows the Project Status
+     doughnut and legend enlarged. -->
+<div class="modal-fullscreen fixed inset-0 z-[100] flex items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0 bg-black/60"></div>
+  <div class="modal-panel relative flex w-full max-w-lg flex-col overflow-auto rounded-xl bg-white p-6 shadow-2xl md:p-8">
+    <div class="sticky top-0 z-10 h-0 shrink-0">
+      <button type="button" data-modal-close class="absolute right-0 top-0 -mr-6 -mt-6 flex h-14 w-14 cursor-pointer items-center justify-center bg-[#a11d21] text-3xl font-bold text-white md:-mr-8 md:-mt-8" aria-label="Close">&times;</button>
+    </div>
+    <h2 class="text-center text-3xl font-bold text-brand">Project Status</h2>
+    <div class="mt-6 grid flex-1 items-center gap-8 lg:grid-cols-2">
+      <div class="relative mx-auto h-80 w-80 max-w-full">
+        <canvas id="statusChartModal" aria-label="Project status doughnut chart" role="img"></canvas>
+        <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+          <span class="text-2xl font-bold">Total:</span>
+          <span class="text-xl">33 Projects</span>
+        </div>
+      </div>
+      <div>
+        <div class="flex items-baseline justify-between gap-4 border-b-2 border-dashed border-gray-400 pb-2">
+          <h3 class="text-2xl font-bold">Project Status</h3>
+          <h3 class="text-2xl font-bold">Statistics</h3>
+        </div>
+        <ul class="mt-4 space-y-4 text-xl">
+          <li class="flex items-center gap-4">
+            <span class="h-8 w-8 shrink-0 rounded-sm bg-gradient-to-br from-[#3cb054] to-[#1e7a34]" aria-hidden="true"></span>
+            <span class="w-48 shrink-0 rounded-md bg-gradient-to-r from-[#3cb054] to-[#1e7a34] px-4 py-1.5 font-bold text-white">OPEN</span>
+            <span class="ml-auto">4</span>
+            <span class="w-12 text-right">3%</span>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="h-8 w-8 shrink-0 rounded-sm bg-gradient-to-br from-[#2e9bd6] to-[#155282]" aria-hidden="true"></span>
+            <span class="w-48 shrink-0 rounded-md bg-gradient-to-r from-[#2e9bd6] to-[#155282] px-4 py-1.5 font-bold text-white">IN PROGRESS</span>
+            <span class="ml-auto">2</span>
+            <span class="w-12 text-right">1%</span>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="h-8 w-8 shrink-0 rounded-sm bg-gradient-to-br from-[#f28c28] to-[#e23b2e]" aria-hidden="true"></span>
+            <span class="w-48 shrink-0 rounded-md bg-gradient-to-r from-[#f28c28] to-[#e23b2e] px-4 py-1.5 font-bold text-white">QA TESTING</span>
+            <span class="ml-auto">1</span>
+            <span class="w-12 text-right">1%</span>
+          </li>
+          <li class="flex items-center gap-4">
+            <span class="h-8 w-8 shrink-0 rounded-sm bg-[#d1d5db]" aria-hidden="true"></span>
+            <span class="w-48 shrink-0 rounded-md bg-[#d1d5db] px-4 py-1.5 font-bold text-white">COMPLETED</span>
+            <span class="ml-auto">120</span>
+            <span class="w-12 text-right">95%</span>
+          </li>
+        </ul>
+        <p class="mt-6 border-t-2 border-dashed border-gray-400 pt-4 text-2xl"><span class="font-bold">Total:</span> 33 Projects</p>
+      </div>
+    </div>
+  </div>
+</div>

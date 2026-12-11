@@ -1,0 +1,34 @@
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0 bg-black/60"></div>
+  <div class="modal-panel relative w-full max-w-2xl rounded-xl bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto md:p-8">
+    <div class="sticky top-0 z-10 h-0 shrink-0">
+      <button type="button" data-modal-close class="absolute right-0 top-0 -mr-6 -mt-6 flex h-14 w-14 cursor-pointer items-center justify-center bg-[#a11d21] text-3xl font-bold text-white md:-mr-8 md:-mt-8" aria-label="Close">&times;</button>
+    </div>
+    <h2 class="text-center text-3xl font-bold text-brand">Delete Personal Information</h2>
+    <!-- Subtitle with blue "?" tooltip (placeholder help text for now) -->
+    <div class="mt-6 flex items-center gap-2 border-b border-dashed border-gray-400 pb-3">
+      <h3 class="text-xl font-bold text-[#666666]">Delete Personal Information</h3>
+      <span class="tip-wrap relative inline-flex">
+        <button type="button" class="tip-btn flex h-6 w-6 items-center justify-center rounded-full" aria-label="More information"><img src="images/uploaded/question.svg" alt="" class="h-6 w-6" /></button>
+        <span class="tip-bubble tip-in absolute left-0 top-full z-20 mt-2 hidden w-72 rounded-lg bg-navy p-3 text-sm font-normal text-white shadow-lg">Request removal of the personal information on your account — your name, contact details, photo, and profile. Your petitions, comments, and voting history are community contributions and are not removed by this request.</span>
+      </span>
+    </div>
+    <p class="mt-4 text-lg leading-relaxed">Request removal of personal information associated with your account. This will delete:</p>
+    <ul class="mt-4 list-disc space-y-2 pl-8 text-lg leading-relaxed text-gray-600">
+      <li>Your name, username, email address, and phone number</li>
+      <li>Your profile picture, About text, and website and GitHub links</li>
+      <li>Your country, language, and subject matter expert tags</li>
+    </ul>
+    <p class="mt-4 text-lg leading-relaxed">Your petitions, comments, and voting history are community contributions and are not removed by this request — use the Retain Contributions option on the Account Deactivation page to control whether they stay associated with the community.</p>
+    <!-- Confirmation step: the Delete button stays disabled until the checkbox is checked (js/account-deactivation.js) -->
+    <label class="mt-8 flex cursor-pointer items-start gap-3 rounded-lg border border-gray-300 bg-gray-50 px-4 py-3">
+      <input id="delete-personal-info-ack" type="checkbox" class="mt-1.5 h-5 w-5 shrink-0 cursor-pointer accent-[#a11d21]" />
+      <span class="text-lg leading-relaxed text-gray-600">I understand that deleting my personal information cannot be undone.</span>
+    </label>
+    <p class="mt-4 text-base text-gray-500">Front-end demo only — no personal information is actually deleted.</p>
+    <div class="mt-6 flex justify-end gap-4">
+      <button type="button" data-modal-close class="cursor-pointer rounded-lg border border-brand px-10 py-3 text-xl font-semibold text-brand">Cancel</button>
+      <button type="button" id="delete-personal-info-confirm" data-demo-notice="Delete personal information request noted — front-end demo only, no personal information was deleted." disabled class="cursor-pointer rounded-lg bg-[#a11d21] px-10 py-3 text-xl font-semibold text-white transition hover:bg-[#7f161a] disabled:cursor-not-allowed disabled:opacity-50">Delete Personal Information</button>
+    </div>
+  </div>
+</div>

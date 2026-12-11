@@ -1,0 +1,47 @@
+<!-- New Petition modal — from new-petition-modal.pdf.
+     Launched by every Submit Petition button site-wide (data-modal-open="new-petition").
+     Title wording kept as drawn in the mockup ("Petiton").
+     The "Create Petition" button is a placeholder link to "#" (no back end wired in yet).
+     The "?" circles are visual only: site.js binds its tooltip handlers on page load,
+     so they do not attach to this dynamically injected modal content. -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Submit a Petiton">
+  <div class="modal-backdrop absolute inset-0 bg-black/60"></div>
+  <div class="modal-panel relative w-full max-w-[1600px] rounded-xl bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto md:p-8">
+    <div class="sticky top-0 z-10 h-0 shrink-0">
+      <button type="button" data-modal-close class="absolute right-0 top-0 -mr-6 -mt-6 flex h-14 w-14 cursor-pointer items-center justify-center bg-[#a11d21] text-3xl font-bold text-white md:-mr-8 md:-mt-8" aria-label="Close">&times;</button>
+    </div>
+
+    <h2 class="text-center text-3xl font-bold text-brand">Submit a Petiton</h2>
+
+    <h3 class="mt-10 flex items-center gap-3 border-b border-dashed border-gray-400 pb-3 text-2xl font-bold">
+      Create a Petition
+      <span class="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full bg-brand-light text-lg font-bold text-white" aria-hidden="true">?</span>
+    </h3>
+
+    <!-- No <form> element on purpose: there is no back end yet, and a form would
+         reload the page on Enter. Fields are placeholders until submission is wired in. -->
+    <div class="mt-6 grid items-center gap-x-6 gap-y-5 md:grid-cols-[200px_1fr]">
+      <label for="petition-title" class="text-xl font-bold md:text-right">Petition Title:</label>
+      <input type="text" id="petition-title" name="petition-title" placeholder="Enter the title of your petition" class="w-full rounded-md border border-gray-400 px-4 py-3 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" />
+
+      <label for="petition-category" class="text-xl font-bold md:text-right">Category:</label>
+      <select id="petition-category" name="petition-category" class="w-full rounded-md border border-gray-400 bg-white px-4 py-3 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40 md:max-w-md">
+        <option>Featured</option>
+        <option>Web Hosting</option>
+        <option selected>Cyber Security</option>
+        <option>Development</option>
+        <option>AI</option>
+        <option>Networking</option>
+        <option>Coop</option>
+        <option>Innovation</option>
+      </select>
+
+      <label for="petition-body" class="text-xl font-bold md:self-start md:pt-3 md:text-right">Petition:</label>
+      <textarea id="petition-body" name="petition-body" rows="7" placeholder="Describe your petition — what are you proposing, and why should the community support it?" class="w-full rounded-md border border-gray-400 px-4 py-3 text-lg leading-relaxed focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40"></textarea>
+    </div>
+
+    <div class="mt-8 text-center">
+      <a href="#" class="inline-block rounded-lg bg-[#155282] px-10 py-3 text-xl font-semibold text-white transition hover:bg-brand-darker cursor-pointer">Create Petition</a>
+    </div>
+  </div>
+</div>

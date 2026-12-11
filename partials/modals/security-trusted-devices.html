@@ -1,0 +1,73 @@
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+  <div class="modal-backdrop absolute inset-0 bg-black/60"></div>
+  <div class="modal-panel relative w-full max-w-4xl rounded-xl bg-white p-6 shadow-2xl max-h-[90vh] overflow-y-auto md:p-8">
+    <div class="sticky top-0 z-10 h-0 shrink-0">
+      <button type="button" data-modal-close class="absolute right-0 top-0 -mr-6 -mt-6 flex h-14 w-14 cursor-pointer items-center justify-center bg-[#a11d21] text-3xl font-bold text-white md:-mr-8 md:-mt-8" aria-label="Close">&times;</button>
+    </div>
+    <h2 class="text-center text-3xl font-bold text-brand">Trusted Devices</h2>
+    <!-- Subtitle with blue "?" tooltip (placeholder help text for now) -->
+    <div class="mt-6 flex items-center gap-2 border-b border-dashed border-gray-400 pb-3">
+      <h3 class="text-xl font-bold text-[#666666]">Trusted Devices and Browsers</h3>
+      <span class="tip-wrap relative inline-flex">
+        <button type="button" class="tip-btn flex h-6 w-6 items-center justify-center rounded-full" aria-label="More information"><img src="images/uploaded/question.svg" alt="" class="h-6 w-6" /></button>
+        <span class="tip-bubble tip-in absolute left-0 top-full z-20 mt-2 hidden w-72 rounded-lg bg-navy p-3 text-sm font-normal text-white shadow-lg">Devices and browsers you have marked as trusted, so you are not asked to verify every time you sign in. Remove any device you no longer use.</span>
+      </span>
+    </div>
+    <p class="mt-4 text-lg leading-relaxed">Trusted devices are recognized devices that have previously accessed your account and are authorized for future logins. Members can review their trusted devices and remove any device they no longer recognize or use, preventing it from accessing their account.</p>
+    <!-- Device list: "Remove" removes the row in-page only (js/security.js) -->
+    <div id="trusted-devices-list" class="mt-4">
+      <div class="session-row flex flex-wrap items-center gap-4 px-4 py-4 md:flex-nowrap md:gap-6">
+        <img src="images/uploaded/Account Settings/modals/macbook.png" alt="M1 Macbook Air" class="h-20 w-24 shrink-0 object-contain" />
+        <div class="w-64 shrink-0">
+          <p class="text-xl font-bold text-[#555555]">M1 Macbook Air</p>
+          <p class="text-gray-600">67.249.82.121</p>
+          <p class="text-gray-600">Boca Raton, FL - USA <img src="images/uploaded/Account Settings/modals/flag.svg" alt="United States flag" class="inline h-4 w-6 align-middle" /></p>
+        </div>
+        <div class="flex-1 text-gray-600">
+          <p>macOS 14.4.1</p>
+          <p>Last Access: Today at 2:22pm</p>
+        </div>
+        <a href="#" class="session-remove rounded-md border border-gray-600 px-6 py-2 text-lg font-semibold text-[#1e40af] cursor-pointer hover:border-brand hover:bg-brand hover:text-white">Remove</a>
+      </div>
+      <div class="session-row flex flex-wrap items-center gap-4 bg-gray-50 px-4 py-4 md:flex-nowrap md:gap-6">
+        <img src="images/uploaded/Account Settings/modals/ipad.png" alt="iPad Pro" class="h-20 w-24 shrink-0 object-contain" />
+        <div class="w-64 shrink-0">
+          <p class="text-xl font-bold text-[#555555]">iPad Pro</p>
+          <p class="text-gray-600">67.249.82.121</p>
+          <p class="text-gray-600">Boca Raton, FL - USA <img src="images/uploaded/Account Settings/modals/flag.svg" alt="United States flag" class="inline h-4 w-6 align-middle" /></p>
+        </div>
+        <div class="flex-1 text-gray-600">
+          <p>macOS 14.4.1</p>
+          <p>Last Access: Today at 2:22pm</p>
+        </div>
+        <a href="#" class="session-remove rounded-md border border-gray-600 px-6 py-2 text-lg font-semibold text-[#1e40af] cursor-pointer hover:border-brand hover:bg-brand hover:text-white">Remove</a>
+      </div>
+      <div class="session-row flex flex-wrap items-center gap-4 px-4 py-4 md:flex-nowrap md:gap-6">
+        <img src="images/uploaded/Account Settings/modals/chrome.svg" alt="Chrome" class="h-20 w-24 shrink-0 object-contain" />
+        <div class="w-64 shrink-0">
+          <p class="text-xl font-bold text-[#555555]">Chrome</p>
+          <p class="text-gray-600">67.249.82.121</p>
+          <p class="text-gray-600">Boca Raton, FL - USA <img src="images/uploaded/Account Settings/modals/flag.svg" alt="United States flag" class="inline h-4 w-6 align-middle" /></p>
+        </div>
+        <div class="flex-1 text-gray-600">
+          <p>macOS 14.4.1</p>
+          <p>Last Access: Today at 2:22pm</p>
+        </div>
+        <a href="#" class="session-remove rounded-md border border-gray-600 px-6 py-2 text-lg font-semibold text-[#1e40af] cursor-pointer hover:border-brand hover:bg-brand hover:text-white">Remove</a>
+      </div>
+      <div class="session-row flex flex-wrap items-center gap-4 bg-gray-50 px-4 py-4 md:flex-nowrap md:gap-6">
+        <img src="images/uploaded/Account Settings/modals/safari.svg" alt="Safari" class="h-20 w-24 shrink-0 object-contain" />
+        <div class="w-64 shrink-0">
+          <p class="text-xl font-bold text-[#555555]">Safari</p>
+          <p class="text-gray-600">67.249.82.121</p>
+          <p class="text-gray-600">Boca Raton, FL - USA <img src="images/uploaded/Account Settings/modals/flag.svg" alt="United States flag" class="inline h-4 w-6 align-middle" /></p>
+        </div>
+        <div class="flex-1 text-gray-600">
+          <p>macOS 14.4.1</p>
+          <p>Last Access: Today at 2:22pm</p>
+        </div>
+        <a href="#" class="session-remove rounded-md border border-gray-600 px-6 py-2 text-lg font-semibold text-[#1e40af] cursor-pointer hover:border-brand hover:bg-brand hover:text-white">Remove</a>
+      </div>
+    </div>
+  </div>
+</div>

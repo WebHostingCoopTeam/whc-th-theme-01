@@ -1,0 +1,70 @@
+<!-- Create a Comment Poll modal — from individual-petition-page-create-comment-poll.pdf.
+     Launched by the bar-chart icon in any comment box (data-modal-open="comment-poll").
+     The red X buttons delete their option row and "+ Add Option" appends a new one;
+     that behaviour lives in js/comment-poll.js (delegated from document, since an
+     inline <script> in this injected fragment would not reliably run).
+     The "Reply With Poll" button is a placeholder — no back end is wired in yet.
+     The "?" circle is visual only: site.js binds its tooltip handlers on page load,
+     so they do not attach to this dynamically injected modal content. -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Create a Comment Poll">
+  <div class="modal-backdrop absolute inset-0 bg-black/60"></div>
+  <div class="modal-panel relative w-full max-w-none rounded-xl bg-white p-5 shadow-2xl max-h-[90vh] overflow-y-auto md:p-6">
+    <div class="sticky top-0 z-10 h-0 shrink-0">
+      <button type="button" data-modal-close class="absolute right-0 top-0 -mr-5 -mt-5 flex h-14 w-14 cursor-pointer items-center justify-center bg-[#a11d21] text-3xl font-bold text-white md:-mr-6 md:-mt-6" aria-label="Close">&times;</button>
+    </div>
+
+    <h2 class="text-center text-3xl font-bold text-brand">Create a Comment Poll</h2>
+
+    <h3 class="mt-5 flex items-center gap-3 border-b border-dashed border-gray-400 pb-3 text-2xl font-bold">
+      Comment Poll
+      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-light text-lg font-bold text-white" aria-hidden="true">?</span>
+    </h3>
+
+    <!-- No <form> element on purpose: there is no back end yet, and a form would
+         reload the page on Enter. Fields are placeholders until submission is wired in. -->
+    <div class="mt-5 space-y-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="poll-type" class="w-20 shrink-0 text-right text-lg font-bold text-gray-500 sm:w-28">Polling Type:</label>
+        <select id="poll-type" name="poll-type" class="min-w-0 flex-1 rounded-md border border-gray-400 bg-white px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40">
+          <option selected>Multiple Choice</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap items-start gap-3">
+        <label for="poll-question" class="w-20 shrink-0 pt-3 text-right text-lg font-bold text-gray-500 sm:w-28">Question:</label>
+        <textarea id="poll-question" name="poll-question" rows="3" placeholder="This is the section where the member can reply to a comment with a poll. This section will give the user the option for what type of poll they would like to reply with." class="min-w-0 flex-1 rounded-md border border-gray-400 px-4 py-3 text-lg leading-relaxed focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40"></textarea>
+      </div>
+
+      <div id="poll-options" class="space-y-4">
+        <div class="poll-option flex flex-wrap items-center gap-3">
+          <label class="poll-option-label w-16 shrink-0 sm:w-24 text-right text-lg font-bold text-gray-500" for="poll-option-1">Option 1:</label>
+          <input type="text" id="poll-option-1" name="poll-option-1" class="min-w-0 flex-1 rounded-md border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <button type="button" class="poll-remove flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#a61e22] text-2xl font-bold text-white transition hover:bg-[#8a181c]" aria-label="Remove option 1">X</button>
+        </div>
+        <div class="poll-option flex flex-wrap items-center gap-3">
+          <label class="poll-option-label w-16 shrink-0 sm:w-24 text-right text-lg font-bold text-gray-500" for="poll-option-2">Option 2:</label>
+          <input type="text" id="poll-option-2" name="poll-option-2" class="min-w-0 flex-1 rounded-md border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <button type="button" class="poll-remove flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#a61e22] text-2xl font-bold text-white transition hover:bg-[#8a181c]" aria-label="Remove option 2">X</button>
+        </div>
+        <div class="poll-option flex flex-wrap items-center gap-3">
+          <label class="poll-option-label w-16 shrink-0 sm:w-24 text-right text-lg font-bold text-gray-500" for="poll-option-3">Option 3:</label>
+          <input type="text" id="poll-option-3" name="poll-option-3" class="min-w-0 flex-1 rounded-md border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <button type="button" class="poll-remove flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#a61e22] text-2xl font-bold text-white transition hover:bg-[#8a181c]" aria-label="Remove option 3">X</button>
+        </div>
+        <div class="poll-option flex flex-wrap items-center gap-3">
+          <label class="poll-option-label w-16 shrink-0 sm:w-24 text-right text-lg font-bold text-gray-500" for="poll-option-4">Option 4:</label>
+          <input type="text" id="poll-option-4" name="poll-option-4" class="min-w-0 flex-1 rounded-md border border-gray-400 px-4 py-2.5 text-lg focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/40" />
+          <button type="button" class="poll-remove flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-lg bg-[#a61e22] text-2xl font-bold text-white transition hover:bg-[#8a181c]" aria-label="Remove option 4">X</button>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" class="poll-add rounded-md border-2 border-brand px-5 py-2 text-lg font-semibold text-brand transition hover:bg-brand/10 cursor-pointer">+ Add Option</button>
+      </div>
+    </div>
+
+    <div class="mt-6 text-center">
+      <button type="button" class="rounded-lg bg-[#155282] px-10 py-3 text-xl font-semibold text-white transition hover:bg-brand-darker cursor-pointer">Reply With Poll</button>
+    </div>
+  </div>
+</div>
